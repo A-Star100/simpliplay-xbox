@@ -8,8 +8,8 @@ UWP port of SimpliPlay to Xbox. This version does not properly support MPEG-DASH
 > I found a source build in archives, and used that for submission. And it worked.
 
 > [!IMPORTANT]
-> For ANYBODY building from source, the APPX may not load files in WebAssets due to an improperly generated resources.pri. You MUST regenerate it to include paths with WebAssets.
-> Once regenerated, you can check using the strings command. If it prints paths like: `WebAssets\index.html` (or `index.html` for `resources.scale-200.pri`), you should be in the clear.
+> For ANYBODY building from source, the APPX may not load files in WebAssets due to an improperly generated resources.pri. If the PRI lacks WebAssets paths in it (use `strings` to check), then you need to regenerate it.
+> Once regenerated, you can check using `strings` again. If it prints paths like: `WebAssets\index.html` (or `index.html` for `resources.scale-200.pri`), you should be in the clear.
 
 ## Use as a template
 The port can be used as a template (the license is neat) for a basic WebView1 app.
