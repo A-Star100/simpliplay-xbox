@@ -17,7 +17,7 @@ namespace SimpliPlay
             // the paths used are in the root of the project
             // ms-appx-web:// uri is specific to webpages
             // whereas ms-appx:// is a general uri for it
-            var uri = new Uri("ms-appx-web:///WebAssets/index.html");
+            var uri = new Uri("https://simpliplay.anirudhsevugan.me/xbox-uwp");
 
             // go to html page
             MyWebView.Navigate(uri);
