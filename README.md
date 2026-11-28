@@ -4,8 +4,12 @@ UWP port of SimpliPlay to Xbox. This version does not properly support MPEG-DASH
 [Get from Microsoft Store (Xbox only)](https://apps.microsoft.com/detail/9PN7LMPJFRW1)
 
 > [!WARNING]
-> SimpliPlay is not actively supported on Xbox. It is available on the Microsoft Store, but will probably not receive any more updates than needed for it to function (for example 1.0.9.0 which has a metadata fix for VCLibs so the app doesn't hang and fail to install) Source will be updated accordingly
+> SimpliPlay is not actively supported on Xbox. It is available on the Microsoft Store, but will probably not receive any more updates than needed for it to function (for example 1.1.3.0 which finally fixed the app failing with an installation error by setting the publisher ID of VCLibs correctly.
 > I found a source build in archives, and used that for submission. And it worked.
+
+> [!IMPORTANT]
+> For ANYBODY building from source, the APPX may not load files in WebAssets due to an improperly generated resources.pri. You MUST regenerate it to include paths with WebAssets.
+> Once regenerated, you can check using the strings command. If it prints paths like: `WebAssets\index.html` (or `index.html` for `resources.scale-200.pri`), you should be in the clear.
 
 ## Use as a template
 The port can be used as a template (the license is neat) for a basic WebView1 app.
