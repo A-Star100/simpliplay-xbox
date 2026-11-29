@@ -271,26 +271,6 @@
   </div>
   </div>
   <script>
-    // // Turn off spatial navigation initially so virtual mouse cursor works cleanly
-    // if (window.TVJS && TVJS.DirectionalNavigation) {
-    //   TVJS.DirectionalNavigation.enabled = false;
-    // }
-
-    // const navToggleBtn = document.getElementById('toggle-controller-nav');
-
-    // navToggleBtn.addEventListener('click', () => {
-    //   if (!window.TVJS || !TVJS.DirectionalNavigation) return;
-
-    //   const isEnabled = !TVJS.DirectionalNavigation.enabled;
-    //   TVJS.DirectionalNavigation.enabled = isEnabled;
-    //   navToggleBtn.textContent = `Controller Navigation: ${isEnabled ? 'ON' : 'OFF'}`;
-
-    //   // Give immediate visual focus when turned on so D-pad works right away
-    //   if (isEnabled) {
-    //     navToggleBtn.focus();
-    //   }
-    // });
-
     document.addEventListener('DOMContentLoaded', () => {
 
         const dialogOverlay = document.getElementById('dialogOverlay');
