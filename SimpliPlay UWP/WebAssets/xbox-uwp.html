@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<!-- xbox uwp self contained yeah it is messy lol -->
+<html lang="en">
+<head>
+    <style>
+    * {
+      font-family: Arial, sans-serif;
+    }
+
+    #drop-area {
+        width: 400px;
+        height: 100px;
+        border: 2px dashed #ccc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+        padding: 20px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+      background: linear-gradient(135deg, #083358, #1a73e8);
+      color: white;
+    }
+
+    #saveSettingsBtn:hover {
+      background: #0c63d9;
+    }
+
+    #saveSettingsBtn {
+      margin: 10px 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background: #1a73e8;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .dialog-overlay,
+    .subtitles-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 9999;
+    }
+
+    .dialog,
+    .subtitles-dialog {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ffffff;
+      color: #333;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .dialog input[type="url"],
+    .subtitles-dialog input[type="url"] {
+      width: 80%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+
+    .dialog button,
+    .subtitles-dialog button {
+      margin: 10px 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background: #1a73e8;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .dialog button:hover,
+    .subtitles-dialog button:hover {
+      background: #0c63d9;
+    }
+
+    #customControls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+    }
+
+    #customControls button,
+    input[type="range"] {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #customControls button {
+      background: #1a73e8;
+      color: white;
+    }
+
+    #customControls button:hover {
+      background: #0c63d9;
+    }
+
+    #showDialogBtn:hover {
+      background: #0c63d9;
+    }
+
+    input[type="range"] {
+      flex-grow: 1;
+      background: transparent;
+      outline: none;
+      cursor: pointer;
+    }
+
+    video, iframe {
+      display: flex;
+      margin: 20px auto;
+      background: black;
+      width: 80vw;
+      height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    iframe {
+      border: none;
+    }
+
+    .gap-box {
+      height: 20px;
+    }
+
+    #showDialogBtn {
+      margin: 10px 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background: #1a73e8;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #settingsBtn {
+      background: #1a73e8;
+      font-size: 18px;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    #settingsBtn:hover {
+      background: #0c63d9;
+    }
+
+    #settingsPanel {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ffffff;
+      color: black;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      z-index: 10000;
+      text-align: center;
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- <script src="focus.js"></script> -->
+  <!-- <script src="lib/directionalnavigation-1.0.0.0.js"></script> -->
+  <!-- <script src="lib/redirectconsole-1.0.0.0.js"></script> -->
+  <link rel="stylesheet" href="app.css">
+  <title>SimpliPlay</title>
+</head>
+
+<body>
+<noscript>
+    <style>
+        html, body {margin: 0; height: 100%; overflow: hidden;}
+    </style>
+    <div style="height: 100vh; width: 100vw; text-align: center;">
+      <div style="height: 50vh;"></div>
+      <p>To use SimpliPlay, enable JavaScript. JavaScript is required to use SimpliPlay and most web apps.</p>
+    </div>
+</noscript>
+  <h1>SimpliPlay</h1>
+  <div class="dialog-overlay" id="dialogOverlay">
+    <div class="dialog">
+      <p>Select how you want to load media:</p>
+<button id="chooseFileBtn" tabindex="-1">Choose a File</button>
+<button id="enterUrlBtn" tabindex="0">Enter a URL</button>
+<button id="hideDialogBtn" tabindex="0">Go back</button>
+<input type="file" id="fileInput" accept="video/*,audio/*">
+    </div>
+  </div>
+
+  <div class="dialog-overlay" id="urlDialogOverlay">
+    <div class="dialog">
+      <p>Enter media URL:</p>
+<input type="url" id="urlInput" placeholder="Enter media URL here" tabindex="0">
+<button id="submitUrlBtn" tabindex="0">Submit</button>
+<button id="cancelUrlBtn" tabindex="0">Cancel</button>
+    </div>
+  </div>
+
+  <div class="subtitles-overlay" id="subtitlesOverlay">
+    <div class="subtitles-dialog">
+      <p>Enter subtitles URL:</p>
+<input type="url" id="subtitlesInput" placeholder="Enter subtitles URL here" tabindex="0">
+<button id="submitSubtitlesBtn" tabindex="0">Submit</button>
+<button id="cancelSubtitlesBtn" tabindex="0">Cancel</button>
+    </div>
+  </div>
+
+  <video id="mediaPlayer" autoplay controls></video>
+
+  <div id="customControls">
+<button id="playPauseBtn" tabindex="0">Pause</button>
+<input type="range" id="seekBar" min="0" value="0" step="1" tabindex="0">
+<span id="timeDisplay">00:00 / 00:00</span>
+<button id="volumeBtn" tabindex="0">🔊</button>
+<input type="range" id="volumeBar" min="0" max="1" step="0.1" value="1" tabindex="-1">
+<button id="fullscreenBtn" style="visibility:hidden" tabindex="0">⛶</button>
+<button id="ccBtn" style="visibility:hidden" tabindex="0">Add Subtitles</button>
+  </div>
+
+  <div class="gap-box"></div>
+<button id="showDialogBtn" tabindex="0">Play more media</button>
+<!-- <button id="toggle-controller-nav" tabindex="0">Controller navigation</button> -->
+<button id="settingsBtn" tabindex="0">⚙️</button>
+
+  <!-- Settings panel -->
+  <div class="dialog-overlay" id="settingsDialogOverlay">
+  <div id="settingsPanel">
+    <label for="autoplayCheckbox">Autoplay:</label>
+<input type="checkbox" id="autoplayCheckbox" checked tabindex="0"><br>
+    <label for="loopCheckbox">Loop:</label>
+<input type="checkbox" id="loopCheckbox" tabindex="0"><br>
+    <label for="colorsCheckbox">Vivid Colors:</label>
+<input type="checkbox" id="colorsCheckbox" tabindex="0"><br>
+    <p class="settings-info"><em>Settings apply for this session only.</em></p>
+<button id="saveSettingsBtn" tabindex="0">Save Settings</button>
+  </div>
+  </div>
+  <script>
+    // // Turn off spatial navigation initially so virtual mouse cursor works cleanly
+    // if (window.TVJS && TVJS.DirectionalNavigation) {
+    //   TVJS.DirectionalNavigation.enabled = false;
+    // }
+
+    // const navToggleBtn = document.getElementById('toggle-controller-nav');
+
+    // navToggleBtn.addEventListener('click', () => {
+    //   if (!window.TVJS || !TVJS.DirectionalNavigation) return;
+
+    //   const isEnabled = !TVJS.DirectionalNavigation.enabled;
+    //   TVJS.DirectionalNavigation.enabled = isEnabled;
+    //   navToggleBtn.textContent = `Controller Navigation: ${isEnabled ? 'ON' : 'OFF'}`;
+
+    //   // Give immediate visual focus when turned on so D-pad works right away
+    //   if (isEnabled) {
+    //     navToggleBtn.focus();
+    //   }
+    // });
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const dialogOverlay = document.getElementById('dialogOverlay');
+        const chooseFileBtn = document.getElementById('chooseFileBtn');
+        const enterUrlBtn = document.getElementById('enterUrlBtn');
+        const fileInput = document.getElementById('fileInput');
+        const mediaPlayer = document.getElementById('mediaPlayer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const seekBar = document.getElementById('seekBar');
+        const timeDisplay = document.getElementById('timeDisplay');
+        const volumeBar = document.getElementById('volumeBar');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const autoplayCheckbox = document.getElementById('autoplayCheckbox');
+        const loopCheckbox = document.getElementById('loopCheckbox');
+        const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+        const urlDialogOverlay = document.getElementById('urlDialogOverlay');
+        const settingsDialogOverlay = document.getElementById('settingsDialogOverlay');
+        const urlInput = document.getElementById('urlInput');
+        const submitUrlBtn = document.getElementById('submitUrlBtn');
+        const cancelUrlBtn = document.getElementById('cancelUrlBtn');
+        const ccBtn = document.getElementById('ccBtn'); // CC button
+        const volumeBtn = document.getElementById("volumeBtn")
+        const subtitlesOverlay = document.getElementById('subtitlesOverlay');
+        const subtitlesInput = document.getElementById('subtitlesInput');
+        const submitSubtitlesBtn = document.getElementById('submitSubtitlesBtn');
+        const cancelSubtitlesBtn = document.getElementById('cancelSubtitlesBtn');
+        const customControls = document.getElementById('customControls');
+        const isXbox = /Xbox/i.test(navigator.userAgent);
+
+        if (isXbox) {
+          fileInput.style.display = "none";
+          chooseFileBtn.style.display = "none";
+        } else {
+          fileInput.style.display = "none";
+          chooseFileBtn.style.display = "";
+        }
+        // let hls = null
+        // let player = null
+
+        // Update media volume when the slider is moved
+      volumeBar.addEventListener("input", function () {
+        mediaPlayer.volume = volumeBar.value;
+      });
+
+      // Sync slider with media volume (in case it's changed programmatically)
+      mediaPlayer.addEventListener("volumechange", function () {
+        volumeBar.value = mediaPlayer.volume;
+        if (mediaPlayer.muted || mediaPlayer.volume === 0) {
+          volumeBtn.textContent = "🔇";
+        } else {
+          volumeBtn.textContent = "🔊";
+        }
+      });
+
+    // Function to add subtitles dynamically (e.g., after URL input)
+    function addSubtitles(url) {
+      // Remove any existing subtitle tracks
+      const existingTracks = mediaPlayer.getElementsByTagName('track');
+      for (let track of existingTracks) {
+        track.remove();
+      }
+
+      // Create a new track for subtitles
+      const track = document.createElement('track');
+      track.kind = 'subtitles';
+      track.label = 'English';
+      track.srclang = 'en';
+      track.src = url;
+
+      // Append the new track
+      mediaPlayer.appendChild(track);
+
+      // Optionally, enable subtitles by default
+      track.track.mode = 'showing'; // Enable subtitles by default
+    }
+
+    // Handle submit subtitle URL
+    function clearSubtitles() {
+      const tracks = mediaPlayer.getElementsByTagName('track');
+      for (let i = tracks.length - 1; i >= 0; i--) {
+        tracks[i].remove();
+      }
+    }
+
+    // Use this function when a new video is loaded
+
+    submitSubtitlesBtn.addEventListener('click', () => {
+      const subtitleUrl = subtitlesInput.value;
+      if (subtitleUrl) {
+        addSubtitles(subtitleUrl);
+        subtitlesOverlay.style.display = 'none';
+        subtitlesInput.value = '';
+      }
+    });
+
+
+
+        let autoplayEnabled = true;
+        let loopEnabled = false;
+        var supportsHls = mediaPlayer.canPlayType('application/vnd.apple.mpegurl');
+
+        // Handle submit URL button in custom dialog
+    submitUrlBtn.addEventListener('click', () => {
+      let url = urlInput.value;
+
+      // Check if URL is a valid URL and doesn't contain "http" or "https"
+      if (url && !url.startsWith('http') && !url.startsWith('https')) {
+        // Assuming it's a URL and needs the protocol added
+        url = 'http://' + url;  // You can also choose 'https://' if preferred
+      }
+      
+
+      if (url) {
+        clearSubtitles();
+        // if (hls !== null) {
+        //   hls.destroy()
+        //   hls = null
+        // }
+        // if (player !== null) {
+        //   player.reset()
+        //   player = null
+        // }
+        if (url.toLowerCase().endsWith('.m3u8') || url.toLowerCase().endsWith('.m3u')) {
+        if (supportsHls === "maybe" || supportsHls === "probably") {
+            mediaPlayer.style.display = 'flex'; 
+            mediaPlayer.pause();
+            mediaPlayer.src = url;
+            customControls.style.display = 'flex';
+            urlInput.value = "";
+            if (autoplayCheckbox.checked) {
+              mediaPlayer.play();
+            }
+          }
+        } else if (url.toLowerCase().endsWith('.mpd')) {
+          alert("MPEG-DASH is not supported on this device.")
+        } else {
+          mediaPlayer.style.display = 'flex'; 
+          mediaPlayer.pause();
+          mediaPlayer.src = url;
+          customControls.style.display = 'flex';
+          urlInput.value = "";
+          if (autoplayCheckbox.checked) {
+            mediaPlayer.play();
+          }
+        }
+        urlDialogOverlay.style.display = 'none';
+        dialogOverlay.style.display = 'none';
+      }
+    });
+
+
+
+        // Handle CC button to show subtitle modal
+        ccBtn.addEventListener('click', () => {
+          subtitlesOverlay.style.display = 'block';
+        });
+
+
+
+        // Handle cancel subtitle modal
+        cancelSubtitlesBtn.addEventListener('click', () => {
+          subtitlesOverlay.style.display = 'none';
+        });
+
+
+        // Show the dialog on page load
+        window.onload = function () {
+          dialogOverlay.style.display = 'block';
+          let params = new URLSearchParams(window.location.search);
+          let AddonParam = params.get('addonUrl');
+          if (AddonParam && !AddonParam.startsWith('http') && !AddonParam.startsWith('https')) {
+            AddonParam = 'https://' + AddonParam;
+          }
+
+          if (AddonParam) {
+            var script = document.createElement('script');
+            script.src = AddonParam;
+            script.type = 'text/javascript';
+            script.async = false; // optional, depends on your needs
+            script.setAttribute('data-addon', AddonParam);
+
+            document.head.appendChild(script);
+
+            console.log(`addon loaded: ${AddonParam}`)
+            alert("Addon loaded successfully");
+            //urlDialogOverlay.style.display = 'none';
+            //dialogOverlay.style.display = 'none';
+          }
+
+        };
+
+
+
+        // // Handle "Choose a File" button
+        chooseFileBtn.addEventListener('click', () => {
+          fileInput.click();
+        });
+
+        mediaPlayer.addEventListener("volumechange", function () {
+          if (mediaPlayer.muted) {
+            volumeBtn.textContent = "🔇"
+          } else if (mediaPlayer.volume === 0) {
+            volumeBtn.textContent = "🔊"
+          }
+        });
+        
+
+
+      
+        let previousObjectURL = null; // Store the last Object URL
+
+        fileInput.addEventListener('change', (event) => {
+          // if (hls !== null) {
+          //   hls.destroy()
+          //   hls = null
+          // }
+          // if (player !== null) {
+          //   player.reset()
+          //   player = null
+          // }
+            const file = event.target.files[0];
+            if (!file) return;
+        
+            clearSubtitles(); // Remove any previously loaded subtitles
+        
+            // Revoke the previous Object URL if it exists
+            if (previousObjectURL) {
+                URL.revokeObjectURL(previousObjectURL);
+            }
+        
+            // Create a new Object URL for the selected file
+            const fileURL = URL.createObjectURL(file);
+            mediaPlayer.src = fileURL;
+            mediaPlayer.load();
+            if (autoplayCheckbox.checked) {
+            mediaPlayer.play();
+            }
+        
+            // Store the new Object URL for future cleanup
+            previousObjectURL = fileURL;
+        
+            // Hide dialog after selecting a file
+            dialogOverlay.style.display = 'none';
+        });
+        
+
+        // Handle "Enter a URL" button
+        enterUrlBtn.addEventListener('click', () => {
+          urlDialogOverlay.style.display = 'block';
+        });
+
+        // Handle cancel button in URL dialog
+        cancelUrlBtn.addEventListener('click', () => {
+          urlDialogOverlay.style.display = 'none';
+        });
+
+        // Handle custom play/pause button
+    playPauseBtn.addEventListener('click', () => {
+      if (mediaPlayer.paused) {
+        mediaPlayer.play();
+        playPauseBtn.textContent = 'Pause';
+      } else {
+        mediaPlayer.pause();
+        playPauseBtn.textContent = 'Play';
+      }
+    });
+
+    // Sync button with the video player when it is paused manually
+    mediaPlayer.addEventListener('pause', () => {
+      playPauseBtn.textContent = 'Play';
+    });
+
+    // Sync button with the video player when it is played
+    mediaPlayer.addEventListener('play', () => {
+      playPauseBtn.textContent = 'Pause';
+    });
+
+    // Volume button toggling mute/unmute
+    volumeBtn.addEventListener('click', () => {
+      if (mediaPlayer.muted || mediaPlayer.volume == 0) {
+        mediaPlayer.muted = false;
+        volumeBtn.textContent = '🔊'; // Unmute icon
+      } else {
+        mediaPlayer.muted = true;
+        volumeBtn.textContent = '🔇'; // Mute icon
+      }
+    });
+
+
+    // Handle URL input on Enter key
+    urlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        submitUrlBtn.click();
+      }
+    });
+
+    // Handle Subtitles input on Enter key
+    subtitlesInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        submitSubtitlesBtn.click();
+      }
+    });
+
+    // Handle URL submission
+
+
+        // Update seek bar and time display
+        mediaPlayer.addEventListener('timeupdate', () => {
+          seekBar.max = mediaPlayer.duration || 0;
+          seekBar.value = mediaPlayer.currentTime;
+          const current = formatTime(mediaPlayer.currentTime);
+          const total = formatTime(mediaPlayer.duration);
+          timeDisplay.textContent = `${current} / ${total}`;
+        });
+
+        // Seek media
+        seekBar.addEventListener('input', () => {
+          mediaPlayer.currentTime = seekBar.value;
+        });
+
+        // Handle volume
+        volumeBar.addEventListener('input', () => {
+          mediaPlayer.volume = volumeBar.value;
+          if (volumeBar.value == 0 || mediaPlayer.volume == 0) {
+            volumeBtn.textContent = "🔇";
+          } else {
+            volumeBtn.textContent = "🔊";
+          }
+        });
+
+        // Show settings panel
+        settingsBtn.addEventListener('click', () => {
+          settingsDialogOverlay.style.display = 'block';
+          settingsPanel.style.display = 'block';
+        });
+
+        saveSettingsBtn.addEventListener('click', () => {
+          autoplayEnabled = autoplayCheckbox.checked;
+          loopEnabled = loopCheckbox.checked;
+          mediaPlayer.autoplay = autoplayEnabled;
+          mediaPlayer.loop = loopEnabled;
+          
+          //const controlsEnabled = document.getElementById('controlsCheckbox').checked;
+          const colorsEnabled = document.getElementById('colorsCheckbox').checked;
+          mediaPlayer.controls = true;
+          if (colorsEnabled) {
+            mediaPlayer.style.filter = "contrast(1.1) saturate(1.15) brightness(1.03)";
+          } else {
+            mediaPlayer.style.filter = "";
+          }
+
+          settingsPanel.style.display = 'none';
+          settingsDialogOverlay.style.display = 'none';
+        });
+        
+
+    // End of first event listener for DOM content loaded
+
+        // Format time
+        function formatTime(time) {
+          const minutes = Math.floor(time / 60) || 0;
+          const seconds = Math.floor(time % 60) || 0;
+          return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        const showDialogBtn = document.getElementById('showDialogBtn');
+        const hideDialogBtn = document.getElementById('hideDialogBtn');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+        // Show dialog
+        showDialogBtn.addEventListener('click', () => {
+          dialogOverlay.style.display = 'block';
+        });
+
+        // Hide dialog
+        hideDialogBtn.addEventListener('click', () => {
+          dialogOverlay.style.display = 'none';
+        });
+
+        // Fullscreen functionality
+        fullscreenBtn.addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            mediaPlayer.requestFullscreen();
+          } else {
+            document.exitFullscreen();
+          }
+        });
+
+
+// End of code and second event listener for DOM content loaded
+
+});
+  </script>
+</body>
+
+</html>
