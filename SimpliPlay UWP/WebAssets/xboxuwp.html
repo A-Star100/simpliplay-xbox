@@ -270,6 +270,7 @@
 <button id="saveSettingsBtn" tabindex="0">Save Settings</button>
   </div>
   </div>
+  <script src="https://simpliplay.netlify.app/addons/dl/videoEffects.simpliplay" type="text/javascript"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
 
@@ -303,7 +304,7 @@
 
         if (isXbox) {
           fileInput.style.display = "none";
-          chooseFileBtn.style.display = "none";
+          chooseFileBtn.style.display = "";
         } else {
           fileInput.style.display = "none";
           chooseFileBtn.style.display = "";
@@ -385,6 +386,10 @@
       
 
       if (url) {
+        if (previousObjectURL) {
+          URL.revokeObjectURL(previousObjectURL);
+          window.objectURL = previousObjectURL
+        }
         clearSubtitles();
         // if (hls !== null) {
         //   hls.destroy()
@@ -440,27 +445,6 @@
         // Show the dialog on page load
         window.onload = function () {
           dialogOverlay.style.display = 'block';
-          let params = new URLSearchParams(window.location.search);
-          let AddonParam = params.get('addonUrl');
-          if (AddonParam && !AddonParam.startsWith('http') && !AddonParam.startsWith('https')) {
-            AddonParam = 'https://' + AddonParam;
-          }
-
-          if (AddonParam) {
-            var script = document.createElement('script');
-            script.src = AddonParam;
-            script.type = 'text/javascript';
-            script.async = false; // optional, depends on your needs
-            script.setAttribute('data-addon', AddonParam);
-
-            document.head.appendChild(script);
-
-            console.log(`addon loaded: ${AddonParam}`)
-            alert("Addon loaded successfully");
-            //urlDialogOverlay.style.display = 'none';
-            //dialogOverlay.style.display = 'none';
-          }
-
         };
 
 
