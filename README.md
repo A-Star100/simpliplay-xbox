@@ -16,6 +16,7 @@ If you don't have VS Studio with the UWP toolkit installed, you can just downloa
 then rename its extension to a `.zip` and extract it.
 From there in the "WebAssets" folder, put any web code you have in (HTML, CSS, etc).
 Then you can compress the folder as a ZIP and rename it to `.appx`.
+Everything you put in there though has to be compatible with the EdgeHTML web view.
 Note that the Microsoft Partner Center doesn't work when I zipped it up and uploaded it without any signage even
 if it's just for an upload before certification or something like that.
 If you lack a Windows machine at all, you can use GitHub Actions or some other CI with MSBuild
