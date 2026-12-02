@@ -4,8 +4,7 @@ UWP port of SimpliPlay to Xbox. This version does not properly support MPEG-DASH
 [Get from Microsoft Store (Xbox only)](https://apps.microsoft.com/detail/9PN7LMPJFRW1)
 
 > [!WARNING]
-> SimpliPlay is not actively supported on Xbox. It is available on the Microsoft Store, but will probably not receive any more updates than needed for it to function (for example 1.1.3.0 which finally fixed the app failing with an installation error by setting the publisher ID of VCLibs correctly.
-> I found a source build in archives, and used that for submission. And it worked.
+> SimpliPlay is not actively supported on Xbox. It is available on the Microsoft Store, but will probably not receive any more updates than needed for it to function.
 
 > [!IMPORTANT]
 > For ANYBODY building from source, the APPX may not load files in WebAssets due to an improperly generated resources.pri. If the PRI lacks WebAssets paths in it (use `strings` to check), then you need to regenerate it.
@@ -19,7 +18,5 @@ From there in the "WebAssets" folder, put any web code you have in (HTML, CSS, e
 Then you can compress the folder as a ZIP and rename it to `.appx`.
 Note that the Microsoft Partner Center doesn't work when I zipped it up and uploaded it without any signage even
 if it's just for an upload before certification or something like that.
-If you lack a Windows machine at all, you can use GitHub Actions or some other CI
-to take your APPX and sign it and spit out the new version. Even if your signer says "Unknown Error"
-still try uploading it (it worked for me). But for tools like Electron Builder for Windows APPXs, they
-actually build the APPX properly so you don't have to sign it (phew!)
+If you lack a Windows machine at all, you can use GitHub Actions or some other CI with MSBuild
+(manually signing it (for me) caused it to randomly crash at launch on Xbox for some reason until I just used MSBuild's build command)
