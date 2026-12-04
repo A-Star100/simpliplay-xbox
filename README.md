@@ -1,10 +1,10 @@
-# simpliplay-xbox
-UWP port of SimpliPlay to Xbox. This version does not properly support MPEG-DASH as of now (or addons for that matter), and is mostly stale other than necessary updates that prevent the app from breaking or to add essential features (like LAN access).
+# simpliplay-uwp
+UWP port of SimpliPlay to Xbox (and other UWP devices). This version does not properly support MPEG-DASH (HLS works though) as of now (or addons for that matter), and is mostly stale other than necessary updates that prevent the app from breaking or to add essential features (like LAN access).
 
-[Get from Microsoft Store (Xbox only)](https://apps.microsoft.com/detail/9PN7LMPJFRW1)
+[Get from Microsoft Store](https://apps.microsoft.com/detail/9PN7LMPJFRW1)
 
 > [!WARNING]
-> SimpliPlay is not actively supported on Xbox. It is available on the Microsoft Store, but will probably not receive any more updates than needed for it to function.
+> SimpliPlay is not actively supported on UWP. It is available on the Microsoft Store, but will probably not receive any more updates than needed for it to function.
 
 > [!IMPORTANT]
 > For ANYBODY building from source, the APPX may not load files in WebAssets due to an improperly generated resources.pri. If the PRI lacks WebAssets paths in it (use `strings` to check), then you need to regenerate it.
